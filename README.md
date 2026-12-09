@@ -1,37 +1,34 @@
-# God of Systems — Absolute Protocol
+# God of Systems — Absolute Protocol (Peak Evolution)
 
-Real-world Protagonist System with advanced progression, quests, skills, inventory, and System Hub.
+Real-world Protagonist System with advanced progression, quests, skills, modules, inventory, System Rank, and Absolute Command Hub.
 
-## Live Demo / Install on iPhone
+## Live Site
 
-1. Enable GitHub Pages on this repo (Settings → Pages → Deploy from branch `main` / root).
-2. Open the Pages URL in **Safari** on your iPhone.
-3. Tap **Share → Add to Home Screen**.
-4. Name it **THE SYSTEM**.
+**https://tr3x0.github.io/god-of-systems/**
+
+## Install on iPhone
+
+1. Open the link above in **Safari**
+2. Tap **Share → Add to Home Screen**
+3. Name it **THE SYSTEM**
 
 It opens full-screen like a native app.
 
-## Features
+## Features (Peak Build)
 
-- **Status Window**: Level, Rank (E → GOD), Titles, XP bar
-- **Attributes**: Vitality, Discipline, Intelligence, Focus, Charisma, Wealth, Insight + free point allocation
-- **Daily Quests**: Auto-generated every day with streak system
-- **Main Quests**: Long-term progression
-- **Skill Tree**: 6 core skills that level from real actions
-- **Inventory**: Stores unlocked items/resources
-- **System Hub**: Command interface (type `help`, `status`, `quests`, `plan`, etc.)
-- **Offline capable** + local data persistence
-- Streak multipliers for XP
+- Host Level + independent System Rank
+- 7 Attributes + Free Point allocation
+- 8 Skills with Mastery ranks
+- Daily Quests + Main Quests + Custom Quests
+- Unlockable System Modules (Evolution path)
+- System Shop & Inventory
+- Achievements system
+- Absolute Command Hub (natural language goals)
+- Analytics dashboard + Export/Import save
+- Offline capable PWA
 
-## Commands in the Hub
+Your progress is saved locally on your device.
 
-- `status` / `stats`
-- `quests` / `daily`
-- `skills`
-- `inventory`
-- `level` / `progress`
-- `allocate [attribute]` (e.g. `allocate discipline`)
-- `plan` / `strategy` / `optimize`
-- `help`
+---
 
-Your progress is saved in the browser’s local storage on your device.
+System online. Level up.
