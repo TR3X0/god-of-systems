@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#00f0ff" />
+  <meta name="description" content="God of Systems — Absolute Protocol. Real-world Protagonist System." />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>THE SYSTEM</title>
+</head>
+<body>
+  <div id="app">
+    <!-- HEADER -->
+    <header class="system-header">
+      <div class="system-title">
+        <h1>GOD OF SYSTEMS</h1>
+        <div class="level-badge" id="levelBadge">LV.1</div>
+      </div>
+      <div class="xp-bar-container">
+        <div class="xp-bar" id="xpBar" style="width:0%"></div>
+      </div>
+      <div class="xp-text" id="xpText">0 / 100 XP</div>
+    </header>
+
+    <!-- NAV -->
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="status" onclick="switchTab('status')">Status</button>
+      <button class="nav-tab" data-tab="quests" onclick="switchTab('quests')">Quests</button>
+      <button class="nav-tab" data-tab="skills" onclick="switchTab('skills')">Skills</button>
+      <button class="nav-tab" data-tab="inv" onclick="switchTab('inv')">Inventory</button>
+      <button class="nav-tab" data-tab="hub" onclick="switchTab('hub')">Hub</button>
+    </nav>
+
+    <!-- CONTENT -->
+    <main class="content">
+      <!-- STATUS PANEL -->
+      <div class="panel active" id="panel-status">
+        <div class="card">
+          <div class="rank-display">
+            <div class="rank" id="rankDisplay">E</div>
+            <div class="title" id="titleDisplay">Novice Host</div>
+          </div>
+          <div class="status-grid" style="margin-top:12px">
+            <div class="status-item">
+              <div class="label">Level</div>
+              <div class="value accent" id="statLevel">1</div>
+            </div>
+            <div class="status-item">
+              <div class="label">Streak</div>
+              <div class="value" id="statStreak">0</div>
+            </div>
+            <div class="status-item">
+              <div class="label">System Pts</div>
+              <div class="value" id="statPoints">0</div>
+            </div>
+            <div class="status-item">
+              <div class="label">Free Pts</div>
+              <div class="value accent" id="statFree">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Attributes</div>
+          <div class="attr-list" id="attrList"></div>
+        </div>
+      </div>
+
+      <!-- QUESTS PANEL -->
+      <div class="panel" id="panel-quests">
+        <div class="card">
+          <div class="card-title">Daily Quests</div>
+          <div id="dailyQuests"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Main Quests</div>
+          <div id="mainQuests"></div>
+        </div>
+      </div>
+
+      <!-- SKILLS PANEL -->
+      <div class="panel" id="panel-skills">
+        <div class="card">
+          <div class="card-title">Skill Tree</div>
+          <div id="skillList"></div>
+        </div>
+      </div>
+
+      <!-- INVENTORY PANEL -->
+      <div class="panel" id="panel-inv">
+        <div class="card">
+          <div class="card-title">Inventory</div>
+          <div class="inv-grid" id="invGrid"></div>
+        </div>
+      </div>
+
+      <!-- HUB PANEL -->
+      <div class="panel" id="panel-hub">
+        <div class="card">
+          <div class="card-title">System Hub</div>
+          <div class="hub-log" id="hubLog"></div>
+          <div class="command-bar">
+            <input type="text" class="command-input" id="commandInput" placeholder="Command the System..." autocomplete="off" />
+            <button class="command-send" id="commandSend">➤</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
