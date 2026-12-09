@@ -6,14 +6,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#00f0ff" />
-  <meta name="description" content="God of Systems — Absolute Protocol. Real-world Protagonist System." />
+  <meta name="description" content="God of Systems — Absolute Protocol. Peak evolution." />
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./styles.css" />
   <title>THE SYSTEM</title>
 </head>
 <body>
   <div id="app">
-    <!-- HEADER -->
     <header class="system-header">
       <div class="system-title">
         <h1>GOD OF SYSTEMS</h1>
@@ -22,98 +21,128 @@
       <div class="xp-bar-container">
         <div class="xp-bar" id="xpBar" style="width:0%"></div>
       </div>
-      <div class="xp-text" id="xpText">0 / 100 XP</div>
+      <div class="xp-text" id="xpText">0 / 100 XP • System Rank E</div>
     </header>
 
-    <!-- NAV -->
-    <nav class="nav-tabs">
+    <nav class="nav-tabs" id="navTabs">
       <button class="nav-tab active" data-tab="status" onclick="switchTab('status')">Status</button>
       <button class="nav-tab" data-tab="quests" onclick="switchTab('quests')">Quests</button>
       <button class="nav-tab" data-tab="skills" onclick="switchTab('skills')">Skills</button>
+      <button class="nav-tab" data-tab="modules" onclick="switchTab('modules')">Modules</button>
       <button class="nav-tab" data-tab="inv" onclick="switchTab('inv')">Inventory</button>
       <button class="nav-tab" data-tab="hub" onclick="switchTab('hub')">Hub</button>
+      <button class="nav-tab" data-tab="stats" onclick="switchTab('stats')">Data</button>
     </nav>
 
-    <!-- CONTENT -->
     <main class="content">
-      <!-- STATUS PANEL -->
       <div class="panel active" id="panel-status">
         <div class="card">
           <div class="rank-display">
             <div class="rank" id="rankDisplay">E</div>
             <div class="title" id="titleDisplay">Novice Host</div>
+            <div class="system-rank" id="systemRankDisplay">System Rank: E</div>
           </div>
-          <div class="status-grid" style="margin-top:12px">
-            <div class="status-item">
-              <div class="label">Level</div>
-              <div class="value accent" id="statLevel">1</div>
-            </div>
-            <div class="status-item">
-              <div class="label">Streak</div>
-              <div class="value" id="statStreak">0</div>
-            </div>
-            <div class="status-item">
-              <div class="label">System Pts</div>
-              <div class="value" id="statPoints">0</div>
-            </div>
-            <div class="status-item">
-              <div class="label">Free Pts</div>
-              <div class="value accent" id="statFree">0</div>
-            </div>
+          <div class="status-grid" style="margin-top:14px">
+            <div class="status-item"><div class="label">Host Level</div><div class="value accent" id="statLevel">1</div></div>
+            <div class="status-item"><div class="label">Streak</div><div class="value" id="statStreak">0</div></div>
+            <div class="status-item"><div class="label">System Pts</div><div class="value" id="statPoints">0</div></div>
+            <div class="status-item"><div class="label">Free Pts</div><div class="value accent" id="statFree">0</div></div>
+            <div class="status-item"><div class="label">Power</div><div class="value" id="statPower">0</div></div>
+            <div class="status-item"><div class="label">Achievements</div><div class="value" id="statAch">0</div></div>
           </div>
         </div>
-
         <div class="card">
-          <div class="card-title">Attributes</div>
+          <div class="card-title">Core Attributes</div>
           <div class="attr-list" id="attrList"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Active Titles</div>
+          <div id="titleList" class="title-list"></div>
         </div>
       </div>
 
-      <!-- QUESTS PANEL -->
       <div class="panel" id="panel-quests">
         <div class="card">
-          <div class="card-title">Daily Quests</div>
+          <div class="card-title flex-between">
+            <span>Daily Quests</span>
+            <button class="btn-small" onclick="forceNewDailies()">↻</button>
+          </div>
           <div id="dailyQuests"></div>
         </div>
         <div class="card">
-          <div class="card-title">Main Quests</div>
+          <div class="card-title">Main & Chain Quests</div>
           <div id="mainQuests"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Create Custom Quest</div>
+          <input type="text" id="customQuestName" class="command-input" placeholder="Quest name..." style="margin-bottom:8px" />
+          <input type="text" id="customQuestDesc" class="command-input" placeholder="Description / condition..." style="margin-bottom:8px" />
+          <button class="btn btn-primary" onclick="createCustomQuest()">Generate Quest</button>
         </div>
       </div>
 
-      <!-- SKILLS PANEL -->
       <div class="panel" id="panel-skills">
         <div class="card">
-          <div class="card-title">Skill Tree</div>
+          <div class="card-title">Skill Matrix</div>
           <div id="skillList"></div>
         </div>
       </div>
 
-      <!-- INVENTORY PANEL -->
+      <div class="panel" id="panel-modules">
+        <div class="card">
+          <div class="card-title">System Evolution</div>
+          <div class="system-xp-bar">
+            <div class="label">System XP</div>
+            <div class="xp-bar-container"><div class="xp-bar" id="sysXpBar" style="width:0%"></div></div>
+            <div class="xp-text" id="sysXpText">0 / 500</div>
+          </div>
+          <p class="module-desc">Unlock modules to expand the System into an Absolute entity. This is System Evolution.</p>
+        </div>
+        <div id="moduleList"></div>
+      </div>
+
       <div class="panel" id="panel-inv">
         <div class="card">
-          <div class="card-title">Inventory</div>
+          <div class="card-title">Inventory & Resources</div>
           <div class="inv-grid" id="invGrid"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">System Shop</div>
+          <div id="shopList"></div>
         </div>
       </div>
 
-      <!-- HUB PANEL -->
       <div class="panel" id="panel-hub">
         <div class="card">
-          <div class="card-title">System Hub</div>
+          <div class="card-title">Absolute Command Hub</div>
           <div class="hub-log" id="hubLog"></div>
           <div class="command-bar">
-            <input type="text" class="command-input" id="commandInput" placeholder="Command the System..." autocomplete="off" />
+            <input type="text" class="command-input" id="commandInput" placeholder="Speak any goal or command..." autocomplete="off" />
             <button class="command-send" id="commandSend">➤</button>
           </div>
+          <div class="hub-hints">Try: “plan my next 30 days”, “create quest for wealth”, “analyze bottlenecks”, “evolve system”, “status full”</div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-stats">
+        <div class="card">
+          <div class="card-title">Host Analytics</div>
+          <div id="analyticsContent"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Achievement Log</div>
+          <div id="achievementList"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">System Memory</div>
+          <button class="btn btn-secondary" onclick="exportSave()">Export Save Data</button>
+          <button class="btn btn-secondary" style="margin-top:8px" onclick="importSavePrompt()">Import Save</button>
+          <button class="btn btn-secondary" style="margin-top:8px;color:var(--danger)" onclick="resetSystem()">Hard Reset</button>
         </div>
       </div>
     </main>
   </div>
-
-  <!-- TOAST -->
   <div class="toast" id="toast"></div>
-
   <script src="./app.js"></script>
 </body>
 </html>
