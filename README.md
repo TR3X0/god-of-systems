@@ -1,33 +1,24 @@
-# God of Systems — Absolute Protocol (Peak Evolution)
+# God of Systems — Absolute Protocol (Peak Offline Intelligence)
 
-Real-world Protagonist System with advanced progression, quests, skills, modules, inventory, System Rank, and Absolute Command Hub.
+The most advanced version is currently delivered via the zip + Netlify method because of GitHub Pages + large file constraints.
 
-## Live Site
+## Current Best Version
 
-**https://tr3x0.github.io/god-of-systems/**
+Use the latest zip provided in the conversation and drop it on:
+https://app.netlify.com/drop
 
-## Install on iPhone
+This version includes:
+- Full progression system (Level, Rank, Modules, Skills, Quests, Power)
+- Maximum offline conversational Hub
+- Goal detection, planning, motivation, analysis
+- Custom quests, achievements, shop, analytics
+- Fully offline — no API key required
 
-1. Open the link above in **Safari**
-2. Tap **Share → Add to Home Screen**
-3. Name it **THE SYSTEM**
+## GitHub Pages
 
-It opens full-screen like a native app.
+https://tr3x0.github.io/god-of-systems/
 
-## Features (Peak Build)
-
-- Host Level + independent System Rank
-- 7 Attributes + Free Point allocation
-- 8 Skills with Mastery ranks
-- Daily Quests + Main Quests + Custom Quests
-- Unlockable System Modules (Evolution path)
-- System Shop & Inventory
-- Achievements system
-- Absolute Command Hub (natural language goals)
-- Analytics dashboard + Export/Import save
-- Offline capable PWA
-
-Your progress is saved locally on your device.
+(May lag behind the latest zip version)
 
 ---
 
